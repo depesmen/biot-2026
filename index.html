@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Biot — 21-26 mai 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --sea: #2a7a8c;
+  --sea-dark: #1a5566;
+  --sand: #f4e8d0;
+  --sand-light: #fbf6ed;
+  --terracotta: #d97757;
+  --terracotta-dark: #b85a3e;
+  --olive: #7a8a3e;
+  --gold: #c9962b;
+  --ink: #2a2a2a;
+  --ink-light: #5a5a5a;
+  --paper: #fdfaf3;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 40px 30px; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, var(--sea) 0%, var(--sea-dark) 100%);
+  color: white;
+  padding: 80px 50px;
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 40px;
+  box-shadow: 0 20px 60px rgba(42, 122, 140, 0.25);
+}
+
+.hero::before {
+  content: '';
+  position: absolute; top: -100px; right: -100px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(217, 119, 87, 0.35) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.hero::after {
+  content: '';
+  position: absolute; bottom: -150px; left: -100px;
+  width: 350px; height: 350px;
+  background: radial-gradient(circle, rgba(244, 232, 208, 0.2) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.hero-inner { position: relative; z-index: 1; }
+
+.hero-eyebrow {
+  font-size: 13px; letter-spacing: 4px; text-transform: uppercase;
+  opacity: 0.85; margin-bottom: 20px; font-weight: 500;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 72px; font-weight: 900;
+  line-height: 1; margin-bottom: 20px; letter-spacing: -2px;
+}
+
+.hero h1 .accent { color: var(--sand); font-style: italic; }
+
+.hero-dates { font-size: 22px; font-weight: 300; margin-bottom: 35px; opacity: 0.95; }
+
+.hero-meta { display: flex; gap: 30px; flex-wrap: wrap; margin-top: 30px; }
+.hero-meta-item { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.hero-meta-icon {
+  width: 32px; height: 32px; background: rgba(255,255,255,0.15);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+}
+
+/* FESTIVAL BANNER */
+.festival-banner {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  color: white;
+  padding: 30px 40px;
+  border-radius: 18px;
+  margin-bottom: 40px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--gold);
+}
+
+.festival-banner::before {
+  content: '★ ★ ★';
+  position: absolute; top: 15px; right: 25px;
+  color: var(--gold); font-size: 14px; letter-spacing: 4px;
+}
+
+.festival-banner h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.festival-banner p { font-size: 14px; opacity: 0.85; margin-bottom: 12px; }
+
+.festival-screenings { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 18px; }
+
+.screening {
+  background: rgba(255,255,255,0.06);
+  padding: 14px 18px;
+  border-radius: 10px;
+  border-left: 3px solid var(--gold);
+}
+
+.screening-day {
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); font-weight: 600; margin-bottom: 4px;
+}
+
+.screening-title { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+.screening-sub { font-size: 12px; opacity: 0.7; }
+
+/* ALERTS */
+.alert-band {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 15px;
+  margin-bottom: 50px;
+}
+
+.alert {
+  background: white;
+  padding: 18px 22px;
+  border-radius: 14px;
+  border-left: 4px solid var(--terracotta);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  font-size: 14px;
+}
+
+.alert strong {
+  color: var(--terracotta-dark); display: block; margin-bottom: 4px;
+  font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;
+}
+
+/* DAY */
+.day {
+  background: white;
+  border-radius: 24px;
+  padding: 45px 50px;
+  margin-bottom: 35px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.day::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 8px; height: 100%;
+  background: linear-gradient(180deg, var(--terracotta) 0%, var(--sea) 100%);
+}
+
+.day-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 30px; padding-bottom: 20px;
+  border-bottom: 2px dashed var(--sand);
+  flex-wrap: wrap; gap: 15px;
+}
+
+.day-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--terracotta); font-weight: 700;
+}
+
+.day-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px; font-weight: 700; color: var(--ink);
+  line-height: 1.1; margin-top: 8px;
+}
+
+.day-date { font-size: 15px; color: var(--ink-light); margin-top: 6px; }
+
+.day-tag {
+  background: var(--sand); color: var(--sea-dark);
+  padding: 8px 18px; border-radius: 20px;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.5px; white-space: nowrap;
+}
+
+.day-tag.festival { background: #1a1a1a; color: var(--gold); border: 1px solid var(--gold); }
+
+/* TIMELINE */
+.timeline { display: grid; gap: 20px; }
+
+.slot {
+  display: grid; grid-template-columns: 100px 1fr;
+  gap: 25px; align-items: start;
+}
+
+.slot-time {
+  background: var(--sand-light); color: var(--sea-dark);
+  padding: 10px 14px; border-radius: 10px;
+  font-size: 12px; font-weight: 700; text-align: center;
+  letter-spacing: 1px; text-transform: uppercase;
+  border: 1px solid var(--sand);
+}
+
+.slot-time.festival { background: #1a1a1a; color: var(--gold); border-color: var(--gold); }
+
+.slot-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 700; color: var(--ink);
+  margin-bottom: 8px; line-height: 1.2;
+}
+
+.slot-content p { color: var(--ink-light); font-size: 15px; margin-bottom: 8px; }
+
+.slot-content .meta {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--olive); font-weight: 600;
+  margin-right: 12px; text-transform: uppercase; letter-spacing: 0.5px;
+}
+
+/* CARDS */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px; margin: 40px 0;
+}
+
+.card {
+  background: white; padding: 28px;
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+}
+
+.card-icon {
+  width: 48px; height: 48px;
+  background: var(--sand); border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 16px;
+}
+
+.card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; margin-bottom: 12px; color: var(--sea-dark);
+}
+
+.card ul { list-style: none; font-size: 14px; }
+.card ul li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--sand-light);
+  color: var(--ink-light);
+}
+.card ul li:last-child { border-bottom: none; }
+.card ul li strong { color: var(--ink); }
+
+/* SECTION */
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px; font-weight: 700; color: var(--sea-dark);
+  margin: 60px 0 10px; letter-spacing: -1px;
+}
+
+.section-sub { font-size: 16px; color: var(--ink-light); margin-bottom: 30px; }
+
+/* CHECKLIST */
+.checklist {
+  background: linear-gradient(135deg, var(--terracotta) 0%, var(--terracotta-dark) 100%);
+  color: white;
+  padding: 45px 50px;
+  border-radius: 24px;
+  margin-top: 50px;
+  box-shadow: 0 15px 40px rgba(217, 119, 87, 0.25);
+}
+
+.checklist h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px; margin-bottom: 25px;
+}
+
+.check-list { list-style: none; display: grid; gap: 12px; }
+
+.check-list li {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 10px; font-size: 15px;
+}
+
+.check-box {
+  width: 22px; height: 22px;
+  border: 2px solid white; border-radius: 6px;
+  flex-shrink: 0; margin-top: 2px;
+}
+
+.footer {
+  text-align: center; margin-top: 60px; padding-top: 30px;
+  border-top: 1px solid var(--sand);
+  color: var(--ink-light); font-size: 13px; font-style: italic;
+}
+
+@media print {
+  body { background: white; }
+  .day, .card, .alert { box-shadow: none; border: 1px solid #eee; }
+  .hero, .festival-banner { box-shadow: none; }
+  .day { page-break-inside: avoid; }
+}
+
+@media (max-width: 720px) {
+  .hero h1 { font-size: 48px; }
+  .hero { padding: 50px 30px; }
+  .day { padding: 30px 25px; }
+  .slot { grid-template-columns: 1fr; }
+  .slot-time { display: inline-block; width: auto; }
+  .section-title { font-size: 32px; }
+  .festival-screenings { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">5 jours · Côte d'Azur · Pentecôte 2026</div>
+      <h1>Biot <span class="accent">&amp; côté Cannes</span></h1>
+      <div class="hero-dates">Du jeudi 21 (soir) au mardi 26 mai 2026</div>
+      <div class="hero-meta">
+        <div class="hero-meta-item"><div class="hero-meta-icon">🏡</div><div>Maison piscine à Biot</div></div>
+        <div class="hero-meta-item"><div class="hero-meta-icon">👥</div><div>Entre amis</div></div>
+        <div class="hero-meta-item"><div class="hero-meta-icon">🚗</div><div>Voiture sur place</div></div>
+        <div class="hero-meta-item"><div class="hero-meta-icon">✈️</div><div>Retour Nice mardi</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FESTIVAL BANNER -->
+  <div class="festival-banner">
+    <h3>🎬 Soir de clôture à Cannes — samedi 23 mai</h3>
+    <p>Le festival se clôture le samedi 23 mai. Programme : palmarès au Palais à 20h15 (ambiance dans toute la Croisette), puis <strong>Cinéma de la Plage</strong> à 21h30 sur la plage Macé (gratuit, accès libre dans la limite des places).</p>
+    <div class="festival-screenings">
+      <div class="screening">
+        <div class="screening-day">Sam. 23 mai · 21h30</div>
+        <div class="screening-title">Mon oncle</div>
+        <div class="screening-sub">Jacques Tati · 1958 · restauration 4K présentée par Studiocanal</div>
+      </div>
+      <div class="screening">
+        <div class="screening-day">Lieu</div>
+        <div class="screening-title">Plage Macé, Croisette</div>
+        <div class="screening-sub">Face à l'hôtel Majestic · arriver vers 20h30</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALERTS -->
+  <div class="alert-band">
+    <div class="alert">
+      <strong>Cannes samedi soir</strong>
+      Partir tôt (18h30). Parkings pleins après 19h. Arriver plage Macé vers 20h30.
+    </div>
+    <div class="alert">
+      <strong>Clôture festival</strong>
+      Cannes bondée (palmarès 20h15). Ambiance unique, circulation chargée.
+    </div>
+    <div class="alert">
+      <strong>Pentecôte lundi 25</strong>
+      Région saturée. Restos à réserver dès maintenant.
+    </div>
+    <div class="alert">
+      <strong>Antibes le lundi</strong>
+      Marché et musée Picasso fermés.
+    </div>
+  </div>
+
+  <!-- JEUDI -->
+  <div class="day">
+    <div class="day-header">
+      <div>
+        <div class="day-number">Jour 0</div>
+        <div class="day-title">Arrivée tardive</div>
+        <div class="day-date">Jeudi 21 mai (soir)</div>
+      </div>
+      <div class="day-tag">Installation</div>
+    </div>
+
+    <div class="timeline">
+      <div class="slot">
+        <div class="slot-time">Tard</div>
+        <div class="slot-content">
+          <h3>Pose des valises, dodo</h3>
+          <p>Arrivée nocturne, on défait minimum, on dort. Petit-déj courses à faire vendredi matin (boulangerie au village dès 7h).</p>
+          <span class="meta">🔑 Récupérer les clés</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VENDREDI -->
+  <div class="day">
+    <div class="day-header">
+      <div>
+        <div class="day-number">Jour 1</div>
+        <div class="day-title">Sentier de la Brague &amp; village de Biot</div>
+        <div class="day-date">Vendredi 22 mai</div>
+      </div>
+      <div class="day-tag">Nature · Village</div>
+    </div>
+
+    <div class="timeline">
+      <div class="slot">
+        <div class="slot-time">Matin</div>
+        <div class="slot-content">
+          <h3>Petit-déj tranquille</h3>
+          <p>Boulangerie au village pour les viennoiseries. Café piscine, on se cale.</p>
+        </div>
+      </div>
+      <div class="slot">
+        <div class="slot-time">10h</div>
+        <div class="slot-content">
+          <h3>Sentier de la Brague</h3>
+          <p>LA rando locale. Départ accessible depuis Biot, longe la rivière jusqu'à Valbonne. Ombragé du début à la fin, idéal en mai. Prévoir gourdes et chaussures fermées (terrain humide par endroits).</p>
+          <span class="meta">🥾 Niveau facile</span><span class="meta">⏱ 2-3h</span><span class="meta">🌳 Ombragé</span>
+        </div>
+      </div>
+      <div class="slot">
+        <div class="slot-time">13h30</div>
+        <div class="slot-content">
+          <h3>Déjeuner au village de Biot</h3>
+          <p>Sur la place : <strong>Chez Odile</strong> (terrasse, cuisine du marché), <strong>La Brasserie des Arcades</strong> (ambiance bistrot), ou <strong>Le Plat'O</strong>.</p>
+        </div>
+      </div>
+      <div class="slot">
+        <div class="slot-time">15h30</div>
+        <div class="slot-content">
+          <h3>Balade dans le vieux village</h3>
+          <p>Place des Arcades, ruelles, église, ateliers d'artisans verriers, galeries. Petit, 1h-1h30 suffit.</p>
+          <span class="meta">🚶 À pied</span>
+        </div>
+      </div>
+      <div class="slot">
+        <div class="slot-time">17h</div>
+        <div class="slot-content">
+          <h3>Retour piscine</h3>
+          <p>On rentre, on plonge, on récupère de la rando.</p>
+        </div>
+      </div>
+      <div class="slot">
+        <div class="slot-time">Soir</div>
+        <div class="slot-content">
+          <h3>Apéro piscine, dîner maison</h3>
+          <p>Première vraie soirée groupe. Planche provençale avec les produits du coin (Ceneri, Veziano à Antibes si passage en journée). Rosé glacé.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAMEDI -->
+  <div class="day">
+    <div class="day-header">
+      <div>
+        <div class="day-number">Jour 2</div>
+        <div class="day-title">Brocante, marché &amp; soirée de clôture à Cannes</div>
+        <div class="day-date">Samedi 23 mai</div>
+      </div>
+      <div class="day-tag festival">🎬 Clôture du festival</div>
+    </div>
+
+    <div class="timeline">
+      <div class="slot">
+        <div class="slot-time">8h</div>
+        <div class="slot-content">
+          <h3>Brocante d'Antibes — Place Audiberti</h3>
+          <p>Brocante hebdo, place Audiberti, à côté du port Vauban. Y aller tôt pour les bonnes pièces et avant la chaleur.</p>
+          <span class="meta">📍 10 min de Biot</span><span class="meta">💰 Cash</span>
+        </div>
+      </div>
+      <div class="slot">
+        <div class="slot-time">10h30</div>
+        <div class="slot-content">
+          <h3>Marché provençal cours Masséna</h3>
+          <p>Juste à côté. Fromages, légumes, charcuterie, fleurs. C'est ici qu'on charge la maison pour les apéros et dîners maison qui restent.</p>
+          <span class="meta">🛒 Courses apéros</span>
+        </div>
+      </div>
+      <div class="slot">
+        <div class="slot-time">13h</div>
+        <div class="slot-content">
+          <h3>Retour Biot, déjeuner maison</h3>
+          <p>Pique-nique avec les achats du marché, piscine, sieste. Journée chargée le soir, donc on récupère.</p>
+        </div>
+      </div>
+      <div class="slot">
+        <div class="slot-time">17h</div>
+        <div class="slot-content">
+          <h3>Préparation soirée Cannes</h3>
+          <p>Douche, on s'apprête, snack avant de partir (mieux vaut pas dîner tard une fois sur place).</p>
+        </div>
+      </div>
+      <div class="slot festival-slot">
+        <div class="slot-time festival">18h30</div>
+        <div class="slot-content">
+          <h3>Direction Cannes — départ tôt impératif</h3>
+          <p>30 min de route normalement, mais <strong>soir de clôture = circulation chargée</strong>. Parking Laubeuf ou Palais des Festivals. Compter parkings pleins après 19h, anticiper.</p>
+          <span class="meta">🚗 30 min normaux</span><span class="meta">🅿️ Laubeuf / Palais</span>
+        </div>
+      </div>
+      <div class="slot">
+        <div class="slot-time festival">19h30</div>
+        <div class="slot-content">
+          <h3>Croisette &amp; ambiance palmarès</h3>
+          <p>Dîner rapide (pan bagnat, snacks plage, ou un bar à tapas). Ambiance unique avec le palmarès qui se joue au Palais à 20h15 — tapis rouge final.</p>
+          <span class="meta">🎬 Buzz max</span>
+        </div>
+      </div>
+      <div class="slot">
+        <div class="slot-time festival">21h30</div>
+        <div class="slot-content">
+          <h3>« Mon oncle » de Jacques Tati — plage Macé</h3>
+          <p>Dernière séance du Cinéma de la Plage 2026. Restauration 4K, présentée par Studiocanal. Transats, écran géant, mer en fond. <strong>Y être à 20h30 grand max</strong> pour avoir une place décente.</p>
+          <span class="meta">🎬 Gratuit</span><span class="meta">⏱ ~2h</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIMANCHE -->
+  <div class="day">
+    <div class="day-header">
+      <div>
+        <div class="day-number">Jour 3</div>
+        <div class="day-title">Villages perchés &amp; gastronomie</div>
+        <div class="day-date">Dimanche 24 mai</div>
+      </div>
+      <div class="day-tag">Culture · Le grand dîner</div>
+    </div>
+
+    <div class="timeline">
+      <div class="slot">
+        <div class="slot-time">9h30</div>
+        <div class="slot-content">
+          <h3>Saint-Paul-de-Vence</h3>
+          <p>Y être avant 10h, sinon invivable un dimanche de Pentecôte. Village, remparts, galeries.</p>
+          <span class="meta">📍 20 min de Biot</span>
+        </div>
+      </div>
+      <div class="slot">
+        <div class="slot-time">11h</div>
+        <div class="slot-content">
+          <h3>Fondation Maeght</h3>
+          <p>Référence mondiale de l'art moderne. Miró, Giacometti, Calder, jardins sculptés. Ouvert tous les jours.</p>
+          <span class="meta">⏱ 2h</span><span class="meta">🎨 Inratable</span>
+        </div>
+      </div>
+      <div class="slot">
+        <div class="slot-time">13h30</div>
+        <div class="slot-content">
+          <h3>Déjeuner à Tourrettes-sur-Loup</h3>
+          <p>15 min de Saint-Paul, beaucoup moins touristique. Village des violettes, jolies terrasses.</p>
+        </div>
+      </div>
+      <div class="slot">
+        <div class="slot-time">16h</div>
+        <div class="slot-content">
+          <h3>Retour maison &amp; piscine</h3>
+          <p>Sieste obligatoire avant le dîner du soir. C'est la vraie journée détente.</p>
+        </div>
+      </div>
+      <div class="slot">
+        <div class="slot-time">20h</div>
+        <div class="slot-content">
+          <h3>LE dîner — Mougins ou Chez Odile</h3>
+          <p>Deux pistes : <strong>Resto des Arts</strong> à Mougins (village perché, bistronomique, accessible) ou <strong>Chez Odile</strong> dans le village de Biot (simple, terrasse place des Arcades, pas besoin de prendre la voiture).</p>
+          <span class="meta">⚠️ Réserver maintenant</span><span class="meta">🚶 Biot à pied</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LUNDI -->
+  <div class="day">
+    <div class="day-header">
+      <div>
+        <div class="day-number">Jour 4</div>
+        <div class="day-title">Valbonne village &amp; détente proche maison</div>
+        <div class="day-date">Lundi 25 mai · Pentecôte</div>
+      </div>
+      <div class="day-tag">Local · Détente</div>
+    </div>
+
+    <div class="timeline">
+      <div class="slot">
+        <div class="slot-time">10h</div>
+        <div class="slot-content">
+          <h3>Valbonne village</h3>
+          <p>10 min de Biot. Village provençal en damier (plan à la romaine, rare dans la région), place centrale aux arcades absolument magnifique. Beaucoup plus tranquille que Saint-Paul ou Antibes un jour férié. Café terrasse, balade dans les ruelles, galeries.</p>
+          <span class="meta">📍 10 min</span><span class="meta">☕ Café arcades</span>
+        </div>
+      </div>
+      <div class="slot">
+        <div class="slot-time">12h30</div>
+        <div class="slot-content">
+          <h3>Déjeuner à Valbonne</h3>
+          <p><strong>Lou Cigalon</strong> (gastro), <strong>Le Bistrot Gourmand</strong>, ou plus simple sur la place. Beaucoup d'options, ambiance détendue.</p>
+        </div>
+      </div>
+      <div class="slot">
+        <div class="slot-time">15h</div>
+        <div class="slot-content">
+          <h3>Retour maison &amp; piscine</h3>
+          <p>Dernière vraie après-midi sur place. Piscine, lecture, sieste. On profite du jardin avant le départ demain.</p>
+        </div>
+      </div>
+      <div class="slot">
+        <div class="slot-time">19h</div>
+        <div class="slot-content">
+          <h3>Dernier apéro piscine, dîner maison</h3>
+          <p>On finit les bouteilles et les fromages. Planche provençale finale, soirée tranquille. Valises à boucler.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARDI -->
+  <div class="day">
+    <div class="day-header">
+      <div>
+        <div class="day-number">Jour 5</div>
+        <div class="day-title">Départ — vol depuis Nice</div>
+        <div class="day-date">Mardi 26 mai</div>
+      </div>
+      <div class="day-tag">Retour</div>
+    </div>
+
+    <div class="timeline">
+      <div class="slot">
+        <div class="slot-time">Matin</div>
+        <div class="slot-content">
+          <h3>Petit-déj, rangement, dernier plouf</h3>
+          <p>Ménage, valises, dernière baignade. Boulangerie pour viennoiseries en route.</p>
+        </div>
+      </div>
+      <div class="slot">
+        <div class="slot-time">Selon vol</div>
+        <div class="slot-content">
+          <h3>Route aéroport Nice</h3>
+          <p>25 min de Biot par l'A8. Sortie 50 Cagnes-sur-Mer puis A8. Compter large pour rendre la voiture de location.</p>
+          <span class="meta">🚗 25 min</span><span class="meta">✈️ Terminal selon compagnie</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BONNES ADRESSES BIOT -->
+  <h2 class="section-title">Bonnes adresses près du village</h2>
+  <p class="section-sub">À Biot même, à pied ou à 10 minutes en voiture.</p>
+
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-icon">🍴</div>
+      <h4>Restos à Biot village</h4>
+      <ul>
+        <li><strong>Les Terraillers</strong> — étoilé, chemin Neuf</li>
+        <li><strong>Chez Odile</strong> — terrasse, place des Arcades</li>
+        <li><strong>La Brasserie des Arcades</strong> — bistrot</li>
+        <li><strong>Le Plat'O</strong> — cuisine simple, bon rapport</li>
+        <li><strong>Café de la Poste</strong> — apéro &amp; pizzas</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">🥖</div>
+      <h4>Boulangerie · Épicerie</h4>
+      <ul>
+        <li><strong>Boulangerie du village</strong> — viennoiseries dès 7h</li>
+        <li><strong>Carrefour Market Biot</strong> — courses du quotidien</li>
+        <li><strong>Fromagerie de Biot</strong> — pâtes pressées, chèvres</li>
+        <li><strong>Caviste de Biot</strong> — Bandol, Provence</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎨</div>
+      <h4>Culture &amp; artisanat à Biot</h4>
+      <ul>
+        <li><strong>Verrerie de Biot</strong> — soufflage en démo</li>
+        <li><strong>Musée Fernand Léger</strong> — collections</li>
+        <li><strong>Galerie Verlame</strong> — verre contemporain</li>
+        <li><strong>La Poterie Provençale</strong> — céramique</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌳</div>
+      <h4>Rando &amp; nature autour</h4>
+      <ul>
+        <li><strong>Sentier de la Brague</strong> — Biot ↔ Valbonne</li>
+        <li><strong>Plateau de la Brague</strong> — bouclette courte</li>
+        <li><strong>Plateau de Vaugrenier</strong> — parc nature, 10 min</li>
+        <li><strong>Cap d'Antibes</strong> — sentier littoral Tire-Poil</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">🍷</div>
+      <h4>Apéros — vins &amp; charcut</h4>
+      <ul>
+        <li><strong>La Cave du Marché</strong> — Antibes, rue Sade</li>
+        <li><strong>Ceneri</strong> — fromager d'Antibes, institution</li>
+        <li><strong>Veziano</strong> — meilleure boulangerie d'Antibes</li>
+        <li><strong>Moulin d'Opio</strong> — huile d'olive, tapenade</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">🛍</div>
+      <h4>Brocantes &amp; marchés</h4>
+      <ul>
+        <li><strong>Brocante d'Antibes</strong> — Audiberti, sam &amp; jeu</li>
+        <li><strong>Marché provençal Antibes</strong> — tous les jours sauf lundi</li>
+        <li><strong>Brocante Saleya Nice</strong> — lundi</li>
+        <li><strong>Brocabrac.fr</strong> — vide-greniers du week-end</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏘</div>
+      <h4>Villages proches à voir</h4>
+      <ul>
+        <li><strong>Valbonne</strong> — 10 min, damier provençal</li>
+        <li><strong>Mougins</strong> — 15 min, gastro perché</li>
+        <li><strong>Saint-Paul-de-Vence</strong> — 20 min, classique</li>
+        <li><strong>Vallauris</strong> — 10 min, céramique &amp; Picasso</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏖</div>
+      <h4>Plages proches</h4>
+      <ul>
+        <li><strong>Plage de la Garoupe</strong> — Cap d'Antibes</li>
+        <li><strong>Plage de la Salis</strong> — Antibes, vue remparts</li>
+        <li><strong>Villeneuve-Loubet</strong> — moins bondée</li>
+        <li><strong>Plages de Biot</strong> — directement à 10 min</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div class="checklist">
+    <h2>À faire cette semaine</h2>
+    <ul class="check-list">
+      <li><div class="check-box"></div><div><strong>Réserver le resto dimanche soir</strong> (Resto des Arts Mougins ou Chez Odile Biot) — sans faute</div></li>
+      <li><div class="check-box"></div><div>Vérifier la météo samedi : si pluie, le Cinéma de la Plage peut être annulé (back-up apéro maison)</div></li>
+      <li><div class="check-box"></div><div>Checker brocabrac.fr pour vide-greniers ponctuels du 23-24-25 mai</div></li>
+      <li><div class="check-box"></div><div>Vérifier horaires Fondation Maeght pour Pentecôte (dimanche)</div></li>
+      <li><div class="check-box"></div><div>Cash pour la brocante d'Antibes samedi matin</div></li>
+      <li><div class="check-box"></div><div>Chaussures fermées pour le Sentier de la Brague (terrain humide par endroits)</div></li>
+      <li><div class="check-box"></div><div>Coussin / plaid léger pour le Cinéma de la Plage (transats limités)</div></li>
+      <li><div class="check-box"></div><div>Partir de Biot à 18h30 max samedi pour Cannes</div></li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    Programme édité le 19 mai 2026 · 5 jours sur la Côte · Bonnes vacances ✨
+  </div>
+
+</div>
+</body>
+</html>
