@@ -167,11 +167,14 @@ body {
 }
 
 .day-header {
-  display: flex; align-items: baseline; justify-content: space-between;
+  display: flex; align-items: flex-start; justify-content: space-between;
   margin-bottom: 30px; padding-bottom: 20px;
   border-bottom: 2px dashed var(--sand);
   flex-wrap: wrap; gap: 15px;
 }
+
+.day-header-left { flex: 1; }
+.day-header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
 
 .day-number {
   font-family: 'Playfair Display', serif;
@@ -194,6 +197,23 @@ body {
 }
 
 .day-tag.festival { background: #1a1a1a; color: var(--gold); border: 1px solid var(--gold); }
+.day-tag.reserved { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+
+/* METEO */
+.meteo-pill {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--sand-light);
+  border: 1px solid var(--sand);
+  border-radius: 14px;
+  padding: 10px 18px;
+}
+
+.meteo-icon { font-size: 24px; line-height: 1; }
+
+.meteo-temps { display: flex; flex-direction: column; line-height: 1.3; }
+.meteo-label { font-size: 10px; color: var(--ink-light); font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 2px; }
+.meteo-max { font-weight: 800; color: #c62828; font-size: 18px; }
+.meteo-min { font-weight: 500; color: var(--sea); font-size: 14px; }
 
 /* TIMELINE */
 .timeline { display: grid; gap: 20px; }
@@ -212,6 +232,8 @@ body {
 }
 
 .slot-time.festival { background: #1a1a1a; color: var(--gold); border-color: var(--gold); }
+.slot-time.reserved { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+.slot-time.home { background: #f3e5f5; color: #6a1b9a; border: 1px solid #ce93d8; }
 
 .slot-content h3 {
   font-family: 'Playfair Display', serif;
@@ -226,6 +248,8 @@ body {
   font-size: 12px; color: var(--olive); font-weight: 600;
   margin-right: 12px; text-transform: uppercase; letter-spacing: 0.5px;
 }
+
+.slot-content .meta.confirmed { color: #2e7d32; }
 
 /* CARDS */
 .cards-grid {
@@ -294,11 +318,17 @@ body {
   border-radius: 10px; font-size: 15px;
 }
 
+.check-list li.done { background: rgba(255,255,255,0.22); }
+
 .check-box {
-  width: 22px; height: 22px;
+  width: 22px; height: 22px; min-width: 22px;
   border: 2px solid white; border-radius: 6px;
   flex-shrink: 0; margin-top: 2px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 900;
 }
+
+.check-box.checked { background: white; color: var(--terracotta-dark); border-color: white; }
 
 .footer {
   text-align: center; margin-top: 60px; padding-top: 30px;
@@ -321,6 +351,7 @@ body {
   .slot-time { display: inline-block; width: auto; }
   .section-title { font-size: 32px; }
   .festival-screenings { grid-template-columns: 1fr; }
+  .day-header-right { align-items: flex-start; }
 }
 </style>
 </head>
@@ -373,23 +404,33 @@ body {
     </div>
     <div class="alert">
       <strong>Pentecôte lundi 25</strong>
-      Région saturée. Restos à réserver dès maintenant.
+      Région saturée. Rester proche de Biot, Valbonne — on évite les grandes routes.
     </div>
     <div class="alert">
-      <strong>Antibes le lundi</strong>
-      Marché et musée Picasso fermés.
+      <strong>Saint-Paul-de-Vence dimanche</strong>
+      Y être avant 10h, sinon invivable un dimanche de Pentecôte.
     </div>
   </div>
 
   <!-- JEUDI -->
   <div class="day">
     <div class="day-header">
-      <div>
+      <div class="day-header-left">
         <div class="day-number">Jour 0</div>
         <div class="day-title">Arrivée tardive</div>
         <div class="day-date">Jeudi 21 mai (soir)</div>
       </div>
-      <div class="day-tag">Installation</div>
+      <div class="day-header-right">
+        <div class="day-tag">Installation</div>
+        <div class="meteo-pill">
+          <div class="meteo-icon">⛅</div>
+          <div class="meteo-temps">
+            <div class="meteo-label">Biot</div>
+            <div class="meteo-max">24°</div>
+            <div class="meteo-min">12°</div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="timeline">
@@ -407,20 +448,30 @@ body {
   <!-- VENDREDI -->
   <div class="day">
     <div class="day-header">
-      <div>
+      <div class="day-header-left">
         <div class="day-number">Jour 1</div>
         <div class="day-title">Sentier de la Brague &amp; village de Biot</div>
         <div class="day-date">Vendredi 22 mai</div>
       </div>
-      <div class="day-tag">Nature · Village</div>
+      <div class="day-header-right">
+        <div class="day-tag">Nature · Village</div>
+        <div class="meteo-pill">
+          <div class="meteo-icon">🌤</div>
+          <div class="meteo-temps">
+            <div class="meteo-label">Biot</div>
+            <div class="meteo-max">24°</div>
+            <div class="meteo-min">16°</div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="timeline">
       <div class="slot">
         <div class="slot-time">Matin</div>
         <div class="slot-content">
-          <h3>Petit-déj tranquille</h3>
-          <p>Boulangerie au village pour les viennoiseries. Café piscine, on se cale.</p>
+          <h3>Petit-déj &amp; courses boulangerie</h3>
+          <p>Viennoiseries à la boulangerie du village, café piscine, on se cale pour la journée. Midi improvisé selon les envies — pique-nique sur le sentier, snack au village, ou retour maison.</p>
         </div>
       </div>
       <div class="slot">
@@ -432,32 +483,19 @@ body {
         </div>
       </div>
       <div class="slot">
-        <div class="slot-time">13h30</div>
+        <div class="slot-time">Aprèm</div>
         <div class="slot-content">
-          <h3>Déjeuner au village de Biot</h3>
-          <p>Sur la place : <strong>Chez Odile</strong> (terrasse, cuisine du marché), <strong>La Brasserie des Arcades</strong> (ambiance bistrot), ou <strong>Le Plat'O</strong>.</p>
-        </div>
-      </div>
-      <div class="slot">
-        <div class="slot-time">15h30</div>
-        <div class="slot-content">
-          <h3>Balade dans le vieux village</h3>
-          <p>Place des Arcades, ruelles, église, ateliers d'artisans verriers, galeries. Petit, 1h-1h30 suffit.</p>
+          <h3>Balade dans le vieux village de Biot</h3>
+          <p>Place des Arcades, ruelles, église, ateliers d'artisans verriers, galeries. Petit, 1h-1h30 suffit. Retour piscine ensuite pour souffler avant le soir.</p>
           <span class="meta">🚶 À pied</span>
         </div>
       </div>
       <div class="slot">
-        <div class="slot-time">17h</div>
+        <div class="slot-time reserved">19h</div>
         <div class="slot-content">
-          <h3>Retour piscine</h3>
-          <p>On rentre, on plonge, on récupère de la rando.</p>
-        </div>
-      </div>
-      <div class="slot">
-        <div class="slot-time">Soir</div>
-        <div class="slot-content">
-          <h3>Apéro piscine, dîner maison</h3>
-          <p>Première vraie soirée groupe. Planche provençale avec les produits du coin (Ceneri, Veziano à Antibes si passage en journée). Rosé glacé.</p>
+          <h3>Bar à tapas à Valbonne ✓</h3>
+          <p>Réservation confirmée. Première vraie soirée groupe autour d'une belle table. 10 min de Biot.</p>
+          <span class="meta confirmed">✅ Réservé · 19h · Valbonne</span>
         </div>
       </div>
     </div>
@@ -466,12 +504,22 @@ body {
   <!-- SAMEDI -->
   <div class="day">
     <div class="day-header">
-      <div>
+      <div class="day-header-left">
         <div class="day-number">Jour 2</div>
         <div class="day-title">Brocante, marché &amp; soirée de clôture à Cannes</div>
         <div class="day-date">Samedi 23 mai</div>
       </div>
-      <div class="day-tag festival">🎬 Clôture du festival</div>
+      <div class="day-header-right">
+        <div class="day-tag festival">🎬 Clôture du festival</div>
+        <div class="meteo-pill">
+          <div class="meteo-icon">☀️</div>
+          <div class="meteo-temps">
+            <div class="meteo-label">Biot</div>
+            <div class="meteo-max">27°</div>
+            <div class="meteo-min">16°</div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="timeline">
@@ -487,25 +535,26 @@ body {
         <div class="slot-time">10h30</div>
         <div class="slot-content">
           <h3>Marché provençal cours Masséna</h3>
-          <p>Juste à côté. Fromages, légumes, charcuterie, fleurs. C'est ici qu'on charge la maison pour les apéros et dîners maison qui restent.</p>
-          <span class="meta">🛒 Courses apéros</span>
+          <p>Juste à côté. Fromages, légumes, charcuterie, fleurs. C'est ici qu'on fait le plein pour les dîners maison du dimanche et lundi soir.</p>
+          <span class="meta">🛒 Courses dîners maison</span>
         </div>
       </div>
       <div class="slot">
-        <div class="slot-time">13h</div>
+        <div class="slot-time home">Midi</div>
         <div class="slot-content">
-          <h3>Retour Biot, déjeuner maison</h3>
+          <h3>Retour Biot — déjeuner maison &amp; piscine</h3>
           <p>Pique-nique avec les achats du marché, piscine, sieste. Journée chargée le soir, donc on récupère.</p>
+          <span class="meta">🏡 Maison</span>
         </div>
       </div>
       <div class="slot">
         <div class="slot-time">17h</div>
         <div class="slot-content">
           <h3>Préparation soirée Cannes</h3>
-          <p>Douche, on s'apprête, snack avant de partir (mieux vaut pas dîner tard une fois sur place).</p>
+          <p>Douche, on s'apprête, snack léger avant de partir — on grignote en déambulant sur la Croisette.</p>
         </div>
       </div>
-      <div class="slot festival-slot">
+      <div class="slot">
         <div class="slot-time festival">18h30</div>
         <div class="slot-content">
           <h3>Direction Cannes — départ tôt impératif</h3>
@@ -517,7 +566,7 @@ body {
         <div class="slot-time festival">19h30</div>
         <div class="slot-content">
           <h3>Croisette &amp; ambiance palmarès</h3>
-          <p>Dîner rapide (pan bagnat, snacks plage, ou un bar à tapas). Ambiance unique avec le palmarès qui se joue au Palais à 20h15 — tapis rouge final.</p>
+          <p>Dîner en déambulant : pan bagnat, tapas d'un bar, snacks plage. Ambiance unique avec le palmarès au Palais à 20h15 — tapis rouge final.</p>
           <span class="meta">🎬 Buzz max</span>
         </div>
       </div>
@@ -535,12 +584,22 @@ body {
   <!-- DIMANCHE -->
   <div class="day">
     <div class="day-header">
-      <div>
+      <div class="day-header-left">
         <div class="day-number">Jour 3</div>
-        <div class="day-title">Villages perchés &amp; gastronomie</div>
+        <div class="day-title">Saint-Paul, Gourdon &amp; Tourrettes</div>
         <div class="day-date">Dimanche 24 mai</div>
       </div>
-      <div class="day-tag">Culture · Le grand dîner</div>
+      <div class="day-header-right">
+        <div class="day-tag reserved">✓ Déj réservé à Gourdon</div>
+        <div class="meteo-pill">
+          <div class="meteo-icon">🌤</div>
+          <div class="meteo-temps">
+            <div class="meteo-label">Biot</div>
+            <div class="meteo-max">28°</div>
+            <div class="meteo-min">18°</div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="timeline">
@@ -548,38 +607,39 @@ body {
         <div class="slot-time">9h30</div>
         <div class="slot-content">
           <h3>Saint-Paul-de-Vence</h3>
-          <p>Y être avant 10h, sinon invivable un dimanche de Pentecôte. Village, remparts, galeries.</p>
-          <span class="meta">📍 20 min de Biot</span>
+          <p>Y être avant 10h, sinon invivable un dimanche de Pentecôte. Village, remparts, galeries. Et si l'envie est là : Fondation Maeght juste à côté — Miró, Giacometti, Calder, jardins sculptés (ouvert tous les jours, 2h).</p>
+          <span class="meta">📍 20 min de Biot</span><span class="meta">⚡ Partir tôt !</span>
         </div>
       </div>
       <div class="slot">
-        <div class="slot-time">11h</div>
+        <div class="slot-time reserved">12h30</div>
         <div class="slot-content">
-          <h3>Fondation Maeght</h3>
-          <p>Référence mondiale de l'art moderne. Miró, Giacometti, Calder, jardins sculptés. Ouvert tous les jours.</p>
-          <span class="meta">⏱ 2h</span><span class="meta">🎨 Inratable</span>
+          <h3>La Taverne Provençale — Gourdon ✓</h3>
+          <p>Village perché à 760m d'altitude, vue panoramique sur la côte jusqu'à la mer. Table en terrasse réservée. Cuisine provençale dans un cadre exceptionnel, adresse conseillée par le père de Noémie.</p>
+          <span class="meta confirmed">✅ Réservé · 12h30</span><span class="meta">📍 Gourdon · 760m</span><span class="meta">🌊 Vue mer</span>
         </div>
       </div>
       <div class="slot">
-        <div class="slot-time">13h30</div>
+        <div class="slot-time">15h</div>
         <div class="slot-content">
-          <h3>Déjeuner à Tourrettes-sur-Loup</h3>
-          <p>15 min de Saint-Paul, beaucoup moins touristique. Village des violettes, jolies terrasses.</p>
+          <h3>Tourrettes-sur-Loup</h3>
+          <p>15 min de Gourdon. Le village des violettes — beaucoup moins touristique que Saint-Paul. Ruelles médiévales, galeries d'artisans, terrasses sympa pour un café digestif.</p>
+          <span class="meta">🚶 Tranquille</span><span class="meta">💐 Village des violettes</span>
         </div>
       </div>
       <div class="slot">
-        <div class="slot-time">16h</div>
+        <div class="slot-time">17h30</div>
         <div class="slot-content">
           <h3>Retour maison &amp; piscine</h3>
-          <p>Sieste obligatoire avant le dîner du soir. C'est la vraie journée détente.</p>
+          <p>Dernière heure de soleil au bord de la piscine. On se pose.</p>
         </div>
       </div>
       <div class="slot">
-        <div class="slot-time">20h</div>
+        <div class="slot-time home">Soir</div>
         <div class="slot-content">
-          <h3>LE dîner — Mougins ou Chez Odile</h3>
-          <p>Deux pistes : <strong>Resto des Arts</strong> à Mougins (village perché, bistronomique, accessible) ou <strong>Chez Odile</strong> dans le village de Biot (simple, terrasse place des Arcades, pas besoin de prendre la voiture).</p>
-          <span class="meta">⚠️ Réserver maintenant</span><span class="meta">🚶 Biot à pied</span>
+          <h3>Apéro &amp; dîner maison</h3>
+          <p>On sort les produits du marché d'Antibes — fromages, charcuterie, légumes. Soirée détendue autour de la table, rosé glacé.</p>
+          <span class="meta">🏡 Maison</span>
         </div>
       </div>
     </div>
@@ -588,12 +648,22 @@ body {
   <!-- LUNDI -->
   <div class="day">
     <div class="day-header">
-      <div>
+      <div class="day-header-left">
         <div class="day-number">Jour 4</div>
         <div class="day-title">Valbonne village &amp; détente proche maison</div>
         <div class="day-date">Lundi 25 mai · Pentecôte</div>
       </div>
-      <div class="day-tag">Local · Détente</div>
+      <div class="day-header-right">
+        <div class="day-tag">Local · Détente</div>
+        <div class="meteo-pill">
+          <div class="meteo-icon">☀️</div>
+          <div class="meteo-temps">
+            <div class="meteo-label">Biot</div>
+            <div class="meteo-max">29°</div>
+            <div class="meteo-min">19°</div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="timeline">
@@ -606,10 +676,11 @@ body {
         </div>
       </div>
       <div class="slot">
-        <div class="slot-time">12h30</div>
+        <div class="slot-time home">Midi</div>
         <div class="slot-content">
-          <h3>Déjeuner à Valbonne</h3>
-          <p><strong>Lou Cigalon</strong> (gastro), <strong>Le Bistrot Gourmand</strong>, ou plus simple sur la place. Beaucoup d'options, ambiance détendue.</p>
+          <h3>Déjeuner sur le pouce à Valbonne</h3>
+          <p>On improvise selon les envies — terrasse sur la place, snack, ou retour maison si l'appel de la piscine est trop fort.</p>
+          <span class="meta">🌀 Improvisation</span>
         </div>
       </div>
       <div class="slot">
@@ -620,10 +691,11 @@ body {
         </div>
       </div>
       <div class="slot">
-        <div class="slot-time">19h</div>
+        <div class="slot-time home">Soir</div>
         <div class="slot-content">
-          <h3>Dernier apéro piscine, dîner maison</h3>
+          <h3>Dernier apéro piscine &amp; dîner maison</h3>
           <p>On finit les bouteilles et les fromages. Planche provençale finale, soirée tranquille. Valises à boucler.</p>
+          <span class="meta">🏡 Maison</span>
         </div>
       </div>
     </div>
@@ -632,12 +704,22 @@ body {
   <!-- MARDI -->
   <div class="day">
     <div class="day-header">
-      <div>
+      <div class="day-header-left">
         <div class="day-number">Jour 5</div>
         <div class="day-title">Départ — vol depuis Nice</div>
         <div class="day-date">Mardi 26 mai</div>
       </div>
-      <div class="day-tag">Retour</div>
+      <div class="day-header-right">
+        <div class="day-tag">Retour</div>
+        <div class="meteo-pill">
+          <div class="meteo-icon">🌦</div>
+          <div class="meteo-temps">
+            <div class="meteo-label">Biot</div>
+            <div class="meteo-max">27°</div>
+            <div class="meteo-min">20°</div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="timeline">
@@ -659,7 +741,7 @@ body {
     </div>
   </div>
 
-  <!-- BONNES ADRESSES BIOT -->
+  <!-- BONNES ADRESSES -->
   <h2 class="section-title">Bonnes adresses près du village</h2>
   <p class="section-sub">À Biot même, à pied ou à 10 minutes en voiture.</p>
 
@@ -730,9 +812,9 @@ body {
       <h4>Villages proches à voir</h4>
       <ul>
         <li><strong>Valbonne</strong> — 10 min, damier provençal</li>
-        <li><strong>Mougins</strong> — 15 min, gastro perché</li>
+        <li><strong>Gourdon</strong> — 45 min, perché à 760m, vue mer</li>
         <li><strong>Saint-Paul-de-Vence</strong> — 20 min, classique</li>
-        <li><strong>Vallauris</strong> — 10 min, céramique &amp; Picasso</li>
+        <li><strong>Tourrettes-sur-Loup</strong> — 35 min, village des violettes</li>
       </ul>
     </div>
     <div class="card">
@@ -749,10 +831,12 @@ body {
 
   <!-- CHECKLIST -->
   <div class="checklist">
-    <h2>À faire cette semaine</h2>
+    <h2>À faire &amp; à retenir</h2>
     <ul class="check-list">
-      <li><div class="check-box"></div><div><strong>Réserver le resto dimanche soir</strong> (Resto des Arts Mougins ou Chez Odile Biot) — sans faute</div></li>
+      <li class="done"><div class="check-box checked">✓</div><div><strong>Bar tapas Valbonne vendredi 19h</strong> — réservé ✅</div></li>
+      <li class="done"><div class="check-box checked">✓</div><div><strong>La Taverne Provençale à Gourdon dimanche 12h30</strong> — réservé ✅</div></li>
       <li><div class="check-box"></div><div>Vérifier la météo samedi : si pluie, le Cinéma de la Plage peut être annulé (back-up apéro maison)</div></li>
+      <li><div class="check-box"></div><div>Faire le plein au marché d'Antibes samedi — fromages, charcut, légumes pour les dîners maison dimanche et lundi</div></li>
       <li><div class="check-box"></div><div>Checker brocabrac.fr pour vide-greniers ponctuels du 23-24-25 mai</div></li>
       <li><div class="check-box"></div><div>Vérifier horaires Fondation Maeght pour Pentecôte (dimanche)</div></li>
       <li><div class="check-box"></div><div>Cash pour la brocante d'Antibes samedi matin</div></li>
@@ -763,7 +847,7 @@ body {
   </div>
 
   <div class="footer">
-    Programme édité le 19 mai 2026 · 5 jours sur la Côte · Bonnes vacances ✨
+    Programme mis à jour le 20 mai 2026 · 5 jours sur la Côte · Bonnes vacances ✨
   </div>
 
 </div>
